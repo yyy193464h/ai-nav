@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ChatGPT",
+    "description": "OpenAI 的对话式 AI 助手，可用于写作、编程、分析等。",
+    "url": "https://chat.openai.com",
+    "category": "对话 / 写作",
+    "tags": ["聊天", "写作", "编程"]
+  },
+  {
+    "name": "Midjourney",
+    "description": "强大的 AI 图像生成工具，通过描述文字生成高质量图片。",
+    "url": "https://www.midjourney.com",
+    "category": "图像生成",
+    "tags": ["绘画", "设计"]
+  },
+  {
+    "name": "Claude",
+    "description": "Anthropic 推出的安全导向对话 AI，擅长长文本处理。",
+    "url": "https://claude.ai",
+    "category": "对话 / 写作",
+    "tags": ["聊天", "长文本"]
+  },
+  {
+    "name": "Gamma",
+    "description": "用 AI 一键生成演示文稿、文档和网页。",
+    "url": "https://gamma.app",
+    "category": "办公效率",
+    "tags": ["PPT", "文档"]
+  },
+  {
+    "name": "Remove.bg",
+    "description": "移除图片背景的在线工具，基于 AI 自动扣图。",
+    "url": "https://www.remove.bg",
+    "category": "图像处理",
+    "tags": ["抠图", "设计"]
+  },
+  {
+    "name": "Notion AI",
+    "description": "Notion 内置的 AI 助手，可在笔记中直接生成、总结内容。",
+    "url": "https://www.notion.so/product/ai",
+    "category": "办公效率",
+    "tags": ["笔记", "写作"]
+  },
+  {
+    "name": "Hugging Face",
+    "description": "最大的 AI 模型社区，提供大量预训练模型和在线 Demo。",
+    "url": "https://huggingface.co",
+    "category": "开发 / 模型",
+    "tags": ["模型库", "开发者"]
+  },
+  {
+    "name": "Runway",
+    "description": "专业级 AI 视频编辑与生成工具，支持文字生成视频。",
+    "url": "https://runwayml.com",
+    "category": "视频创作",
+    "tags": ["视频生成", "剪辑"]
+  },
+  {
+    "name": "Copy.ai",
+    "description": "AI 营销文案生成工具，可快速撰写广告、社交媒体内容。",
+    "url": "https://www.copy.ai",
+    "category": "营销 / 写作",
+    "tags": ["文案", "营销"]
+  },
+  {
+    "name": "Replit Ghostwriter",
+    "description": "Replit 在线 IDE 中的 AI 编程助手，可解释、生成代码。",
+    "url": "https://replit.com/ai",
+    "category": "开发 / 编程",
+    "tags": ["编程", "开发环境"]
+  }
+]

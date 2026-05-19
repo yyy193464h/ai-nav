@@ -1,17 +1,57 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import tools from '../data/tools.json';
 
+// 提取所有分类（去重）
+const categories = [...new Set(tools.map(tool => tool.category))];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="AI 工具导航 | 精选实用人工智能工具">
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <h1 class="text-4xl font-bold text-center mb-2">🤖 AI 工具导航</h1>
+    <p class="text-center text-gray-400 mb-8">发现当下最热门的 AI 工具，提升你的创造力与效率</p>
+    
+    <!-- 分类筛选按钮 -->
+    <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-bar">
+      <button class="filter-btn px-4 py-2 rounded-full bg-indigo-600 text-white" data-category="all">全部</button>
+      {categories.map(cat => (
+        <button class="filter-btn px-4 py-2 rounded-full bg-gray-800 text-gray-200 hover:bg-indigo-600 transition" data-category={cat}>
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- 工具卡片网格 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="tools-container">
+      {tools.map(tool => (
+        <div class="tool-item" data-category={tool.category}>
+          <ToolCard tool={tool} />
+        </div>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // 简单的分类筛选交互（纯客户端 JS）
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.tool-item');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // 按钮激活样式
+      buttons.forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
+      btn.classList.add('bg-indigo-600', 'text-white');
+      
+      const cat = btn.dataset.category;
+      items.forEach(item => {
+        if (cat === 'all' || item.dataset.category === cat) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
