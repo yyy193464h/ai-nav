@@ -12,19 +12,21 @@ const { title, description = '发现最好的 AI 工具' } = Astro.props;
 
 <!doctype html>
 <html lang="zh-CN" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Plausible Analytics -->
+  <script defer data-domain="marvelous-dasik-386166.netlify.app" src="https://plausible.io/js/script.js"></script>
+</head>
   <body class="bg-black text-white min-h-screen antialiased">
     <header class="border-b border-gray-800">
       <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
         <a href="/" class="text-xl font-bold tracking-tight">🤖 AINav</a>
         <nav class="flex gap-4 text-sm text-gray-400">
-          <a href="https://github.com/你的用户名/ai-nav" target="_blank" class="hover:text-white">GitHub</a>
+          <a href="https://github.com/yyy193464h/ai-nav" target="_blank" class="hover:text-white">GitHub</a>
         </nav>
       </div>
     </header>
