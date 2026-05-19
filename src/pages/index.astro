@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import tools from '../data/tools.json';
+import '@pagefind/default-ui/css/ui.css';  // 新增：引入 UI 样式
 
-// 提取所有分类（去重）
 const categories = [...new Set(tools.map(tool => tool.category))];
 ---
 
@@ -11,7 +11,16 @@ const categories = [...new Set(tools.map(tool => tool.category))];
   <main class="max-w-6xl mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold text-center mb-2">🤖 AI 工具导航</h1>
     <p class="text-center text-gray-400 mb-8">发现当下最热门的 AI 工具，提升你的创造力与效率</p>
-    
+
+    <!-- 放在 <h1> 和分类按钮之间 -->
+    <div class="max-w-6xl mx-auto px-4 mb-6">
+    <div id="search-container">
+    <div class="max-w-6xl mx-auto px-4 mb-6">
+    <div id="search"></div>
+  </div>
+</div>
+
+
     <!-- 分类筛选按钮 -->
     <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-bar">
       <button class="filter-btn px-4 py-2 rounded-full bg-indigo-600 text-white" data-category="all">全部</button>
@@ -53,5 +62,28 @@ const categories = [...new Set(tools.map(tool => tool.category))];
         }
       });
     });
+  });
+</script>
+
+<script>
+  // 原有的筛选逻辑保持不变（请保留）
+  const buttons = document.querySelectorAll('.filter-btn');
+  // ... 你之前写的筛选代码 ...
+
+  // 新增 Pagefind UI 初始化
+  window.addEventListener('DOMContentLoaded', () => {
+    // 动态加载 Pagefind UI 的 JS 文件
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    document.body.appendChild(script);
+
+    script.onload = () => {
+      // 创建搜索界面
+      new window.PagefindUI({
+        element: "#search",
+        showSubResults: true,
+        autofocus: true
+      });
+    };
   });
 </script>

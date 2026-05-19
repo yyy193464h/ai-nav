@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@pagefind/default-ui": "^1.5.2",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^6.3.5",
     "pagefind": "^1.5.2",
